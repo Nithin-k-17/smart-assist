@@ -1,0 +1,16 @@
+train: data_small/train/images
+val: data_small/valid/images
+
+nc: 11
+names:
+  - Barrier
+  - Broken_road
+  - Construction
+  - Crowd
+  - Debris
+  - Dog
+  - Electric_pole
+  - Human
+  - Potholes
+  - Speedbreaker
+  - Traffic_light

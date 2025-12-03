@@ -1,0 +1,15 @@
+data/
+data_200/
+data_small/
+
+runs/
+
+static/input_*.jpg
+static/output_*.jpg
+static/video_*.mp4
+static/video_out_*.mp4
+
+__pycache__/
+*.pyc
+
+venv/

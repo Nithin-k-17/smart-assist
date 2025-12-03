@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Assist - Obstacle Detection</title>
+    <style>
+    body {
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        padding: 40px;
+        color: #ffffff;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.18);
+        padding: 30px;
+        border-radius: 20px;
+        width: 70%;
+        margin: auto;
+        backdrop-filter: blur(18px);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #2b2b2b;
+    }
+
+    h1 {
+        font-size: 34px;
+        margin-bottom: 10px;
+        color: #ffffff;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    h2 {
+        color: #ffffff;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    button {
+        background: #4e54c8;
+        background: linear-gradient(90deg, #4e54c8, #8f94fb);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 6px 18px rgba(0,0,0,0.3);
+    }
+
+    input[type="file"] {
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.3);
+        border: 1px solid rgba(255,255,255,0.6);
+        cursor: pointer;
+        color: #000;
+    }
+
+    img, video {
+        margin-top: 20px;
+        width: 75%;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background: rgba(255,255,255,0.4);
+        width: 80%;
+        margin: 30px auto;
+    }
+</style>
+
+    <script>
+    function speak(text) {
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = "en-US";
+        msg.rate = 1;
+        window.speechSynthesis.speak(msg);
+    }
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Smart Assist — Obstacle Detection</h1>
+
+    <!-- IMAGE UPLOAD -->
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <h2>Upload Image</h2>
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Detect in Image</button>
+    </form>
+
+    {% if input_image %}
+        <h3>Uploaded Image:</h3>
+        <img src="{{ input_image }}">
+
+        <h3>Detection Result:</h3>
+        <img src="{{ output_image }}">
+
+        <p><b>YOLO Says:</b> {{ yolo_label }} ({{ yolo_conf }})</p>
+        <p><b>API Says:</b> {{ api_label }} ({{ api_conf }})</p>
+
+        <script>
+            speak("Obstacle detected. {{ yolo_label }}");
+        </script>
+    {% endif %}
+
+    <hr><br>
+
+    <!-- VIDEO UPLOAD -->
+    <form action="/predict_video" method="POST" enctype="multipart/form-data">
+        <h2>Upload Video</h2>
+        <input type="file" name="video" accept="video/*" required>
+        <br><br>
+        <button type="submit">Detect in Video</button>
+    </form>
+
+    {% if video_input %}
+        <h3>Uploaded Video:</h3>
+        <video controls>
+            <source src="{{ video_input }}" type="video/mp4">
+        </video>
+    {% endif %}
+
+    {% if video_output %}
+        <h3>Processed Output Video:</h3>
+        <video controls>
+            <source src="{{ video_output }}" type="video/mp4">
+        </video>
+
+        <p><b>Detected:</b> {{ video_detected }}</p>
+        <p><b>Distance:</b> {{ video_distance }}</p>
+
+        <script>
+            speak("In the video I detected {{ video_detected }}, at distance {{ video_distance }}");
+        </script>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
